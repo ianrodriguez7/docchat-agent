@@ -29,3 +29,37 @@ and `tool_specs` list connect those requests to the functions in `tools/`.
 Follow the Project 4 page to create your `agent-work` branch and add `gitpython`.
 Install the finished project in this same environment so the `chat` command uses
 your changes.
+
+## Example: the agent repairs `totals.py`
+
+In the repair project, I asked `chat` to fix `total_with_tax` while preserving
+the doctest. The agent called `write_file`, which changed one line:
+
+```diff
+-    return round(sum(prices) + tax_rate, 2)
++    return round(sum(prices) * (1 + tax_rate), 2)
+```
+
+The doctest report returned by `write_file`:
+
+```
+Trying:
+    total_with_tax([10, 20], 0.1)
+Expecting:
+    33.0
+ok
+1 item had no tests:
+    totals
+1 item passed all tests:
+   1 test in totals.total_with_tax
+1 test in 2 items.
+1 passed.
+Test passed.
+```
+
+The commit, from `git log --oneline`:
+
+```
+843e19b [docchat] Apply tax as a percentage of the subtotal
+6407526 Starting repair project
+```
